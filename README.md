@@ -1,6 +1,6 @@
 # Abhishek Kumar Pandey — Portfolio
 
-This repository contains the personal portfolio website for Abhishek Kumar Pandey, a cybersecurity and AI research-focused developer and Ph.D. scholar.
+This repository contains the personal portfolio website for Abhishek Kumar Pandey, a cybersecurity and AI researcher who holds a Ph.D. from IIIT Hyderabad.
 
 ## About
 

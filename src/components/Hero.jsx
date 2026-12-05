@@ -97,7 +97,7 @@ const Hero = () => {
               <div className="relative w-32 h-32 md:w-40 md:h-40 mx-auto">
                 <img 
                   src={`${import.meta.env.BASE_URL}abhishek.png`} 
-                  alt="Abhishek Kumar Pandey" 
+                  alt="Dr. Abhishek Kumar Pandey" 
                   className="w-full h-full object-cover object-top rounded-full border-4 border-border shadow-[4px_4px_0px_var(--color-border)]"
                 />
               </div>
@@ -108,7 +108,7 @@ const Hero = () => {
               variants={itemVariants}
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6"
             >
-              <span className="block text-text-primary">Abhishek</span>
+              <span className="block text-text-primary">Dr. Abhishek</span>
               <span className="block gradient-text mt-1">Kumar Pandey</span>
             </motion.h1>
 
@@ -117,7 +117,7 @@ const Hero = () => {
               variants={itemVariants}
               className="max-w-xl text-base sm:text-lg text-text-secondary leading-relaxed"
             >
-              Ph.D. Scholar at IIIT Hyderabad specializing in{' '}
+              Researcher with a Ph.D. from IIIT Hyderabad, specializing in{' '}
               <span className="text-lavender font-medium">Secure Authentication, AI/ML Security</span>{' '}
               and Medical Cyber-Physical Systems.
             </motion.p>

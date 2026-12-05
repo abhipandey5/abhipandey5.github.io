@@ -5,6 +5,7 @@ import {
   Network,
   Bot,
   Mail,
+  GraduationCap,
 } from 'lucide-react';
 
 export const socialLinks = [
@@ -81,6 +82,16 @@ export const projects = [
 ];
 
 export const milestones = [
+  {
+    id: 'phd-awarded',
+    title: 'Ph.D. Awarded',
+    description:
+      'Doctor of Philosophy, C-STAR, International Institute of Information Technology (IIIT), Hyderabad, India.',
+    metric: '2026',
+    metricLabel: 'November',
+    Icon: GraduationCap,
+    accentColor: 'peach',
+  },
   {
     id: 'best-paper',
     title: 'Best Paper Award',

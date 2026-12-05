@@ -17,17 +17,18 @@ const WorkExperience = () => {
               <div className="flex flex-col sm:flex-row justify-between w-full items-start sm:items-center mb-4 gap-4">
                 <div>
                   <h3 className="text-2xl font-bold text-text-primary">
-                    Research Scholar (Ph.D.)
+                    Ph.D. Research Scholar
                   </h3>
                   <p className="text-lavender font-medium mt-1 text-lg">International Institute of Information Technology (IIIT), Hyderabad</p>
                 </div>
                 <span className="font-mono text-sm tracking-widest text-text-muted font-semibold bg-bg-secondary px-4 py-2 rounded-full whitespace-nowrap">
-                  07/2022 – Present
+                  07/2022 – 11/2026
                 </span>
               </div>
               <ul className="text-base text-text-secondary max-w-4xl list-disc pl-5 space-y-3 marker:text-lavender">
-                <li>Working under the supervision of Prof. Ashok Kumar Das at the Center for Security, Theory and Algorithmic Research (C-STAR).</li>
-                <li>Design and Analysis of Secure Machine Learning-Driven Authentication Mechanisms for Medical Cyber-Physical Systems.</li>
+                <li>Ph.D. awarded in November 2026.</li>
+                <li>Worked under the supervision of Prof. Ashok Kumar Das at the Center for Security, Theory and Algorithmic Research (C-STAR).</li>
+                <li>Thesis: Design and Analysis of Secure Machine Learning-Driven Authentication Mechanisms for Medical Cyber-Physical Systems.</li>
               </ul>
             </div>
           </ScrollReveal>

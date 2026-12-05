@@ -33,10 +33,10 @@ const About = () => {
                 </div>
                 <div className="space-y-4 text-base text-text-secondary leading-relaxed flex-1">
                   <p>
-                    I am a Ph.D. Scholar at the Center for Security, Theory and Algorithmic Research (C-STAR) at IIIT Hyderabad, under Prof. Ashok Kumar Das. My research is primarily driven by the need to secure critical infrastructure in an increasingly connected world.
+                    I earned my Ph.D. in November 2026 from the Center for Security, Theory and Algorithmic Research (C-STAR) at IIIT Hyderabad, under the supervision of Prof. Ashok Kumar Das. My research is primarily driven by the need to secure critical infrastructure in an increasingly connected world.
                   </p>
                   <p>
-                    My academic journey has been dedicated to understanding and classifying various aspects of Cyber Security and Information Security. Specifically, my thesis focuses on the Design and Analysis of Secure Machine Learning-Driven Authentication Mechanisms for Medical Cyber-Physical Systems.
+                    My academic journey has been dedicated to understanding and classifying various aspects of Cyber Security and Information Security. Specifically, my doctoral thesis focused on the Design and Analysis of Secure Machine Learning-Driven Authentication Mechanisms for Medical Cyber-Physical Systems.
                   </p>
                   <p>
                     By combining foundational security principles with advanced AI paradigms, I aim to develop resilient systems that safeguard sensitive data across healthcare, industrial IoT, and financial sectors.
