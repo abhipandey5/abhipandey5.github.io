@@ -24,7 +24,7 @@ const Contact = () => {
     }
 
     emailjs.sendForm(serviceID, templateID, formRef.current, publicKey)
-      .then((result) => {
+      .then(() => {
           setSubmitStatus('success');
           setIsSubmitting(false);
           setTimeout(() => {

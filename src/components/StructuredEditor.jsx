@@ -1,4 +1,3 @@
-import React, { useState } from 'react';
 import JoditEditor from 'jodit-react';
 import { Trash2, Image as ImageIcon, Type, List, Hash, Quote, Code, Minus, ArrowUp, ArrowDown } from 'lucide-react';
 

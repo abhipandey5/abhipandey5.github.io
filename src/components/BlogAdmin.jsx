@@ -1,20 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Save, Plus } from 'lucide-react';
 import StructuredEditor from './StructuredEditor';
 
 export default function BlogAdmin() {
-  const [posts, setPosts] = useState([]);
-  const [currentPost, setCurrentPost] = useState(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [password, setPassword] = useState('');
-
-  useEffect(() => {
+  const [posts, setPosts] = useState(() => {
     const saved = localStorage.getItem('portfolio_blogs');
-    if (saved) setPosts(JSON.parse(saved));
-    const auth = localStorage.getItem('admin_auth');
-    if (auth === 'true') setIsAuthenticated(true);
-  }, []);
+    return saved ? JSON.parse(saved) : [];
+  });
+  const [currentPost, setCurrentPost] = useState(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(() => localStorage.getItem('admin_auth') === 'true');
+  const [password, setPassword] = useState('');
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -58,7 +54,7 @@ export default function BlogAdmin() {
   const openPost = (post) => {
     // Legacy support: convert old string content to blocks
     if (post.content && typeof post.content === 'string' && !post.blocks) {
-      post.blocks = [{ id: Date.now().toString(), type: 'text', content: post.content }];
+      post.blocks = [{ id: `${post.id}-legacy`, type: 'text', content: post.content }];
       delete post.content;
     }
     if (!post.blocks) post.blocks = [];

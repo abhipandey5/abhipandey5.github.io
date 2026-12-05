@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import SectionHeading from './SectionHeading';
 import ScrollReveal from './ScrollReveal';
 import { milestones } from '../data/content';

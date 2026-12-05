@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import katex from "katex";
 import "katex/dist/katex.min.css";
@@ -9,27 +9,23 @@ window.katex = katex;
 
 export default function BlogView() {
   const { id } = useParams();
-  const [post, setPost] = useState(null);
   const [tocOpen, setTocOpen] = useState(false);
   const [activeId, setActiveId] = useState('');
 
+  const post = useMemo(() => {
+    const saved = localStorage.getItem('portfolio_blogs');
+    const posts = saved ? JSON.parse(saved) : initialBlogs;
+    const found = posts.find(p => p.id === id);
+    if (!found) return null;
+    // Legacy support
+    if (found.content && typeof found.content === 'string' && !found.blocks) {
+      return { ...found, blocks: [{ id: 'legacy', type: 'text', content: found.content }] };
+    }
+    return found;
+  }, [id]);
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    const saved = localStorage.getItem('portfolio_blogs');
-    let posts = [];
-    if (saved) {
-      posts = JSON.parse(saved);
-    } else {
-      posts = [...initialBlogs];
-    }
-    const found = posts.find(p => p.id === id);
-    if (found) {
-      // Legacy support
-      if (found.content && typeof found.content === 'string' && !found.blocks) {
-        found.blocks = [{ id: 'legacy', type: 'text', content: found.content }];
-      }
-      setPost(found);
-    }
   }, [id]);
 
   useEffect(() => {
@@ -79,7 +75,7 @@ export default function BlogView() {
           <div className="flex flex-col gap-6">
             {post.blocks?.map((block) => {
               switch (block.type) {
-                case 'header':
+                case 'header': {
                   const Tag = block.level || 'h2';
                   return (
                     <Tag 
@@ -91,6 +87,7 @@ export default function BlogView() {
                       {block.content}
                     </Tag>
                   );
+                }
                 
                 case 'text':
                   return (
@@ -101,7 +98,7 @@ export default function BlogView() {
                     />
                   );
 
-                case 'image':
+                case 'image': {
                   const alignClass = block.align === 'center' ? 'mx-auto' : block.align === 'right' ? 'ml-auto' : 'mr-auto';
                   return (
                     <figure key={block.id} className={`my-8 flex flex-col ${block.align === 'center' ? 'items-center' : block.align === 'right' ? 'items-end' : 'items-start'}`}>
@@ -117,8 +114,9 @@ export default function BlogView() {
                       )}
                     </figure>
                   );
+                }
 
-                case 'list':
+                case 'list': {
                   const ListTag = block.listType === 'ol' ? 'ol' : 'ul';
                   return (
                     <ListTag key={block.id} className={`${block.listType === 'ol' ? 'list-decimal pl-6' : 'list-none pl-4'} space-y-3 my-6 text-text-secondary`}>
@@ -130,6 +128,7 @@ export default function BlogView() {
                       ))}
                     </ListTag>
                   );
+                }
 
                 case 'quote':
                   return (

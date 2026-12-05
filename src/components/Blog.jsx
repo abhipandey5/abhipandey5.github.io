@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SectionHeading from './SectionHeading';
 import ScrollReveal from './ScrollReveal';
@@ -6,24 +6,16 @@ import { ArrowRight, Pin } from 'lucide-react';
 import { initialBlogs } from '../data/blogPosts';
 
 const Blog = () => {
-  const [posts, setPosts] = useState([]);
-
-  useEffect(() => {
+  const [posts] = useState(() => {
     const saved = localStorage.getItem('portfolio_blogs');
-    let parsed = [];
-    if (saved) {
-      parsed = JSON.parse(saved);
-    } else {
-      parsed = [...initialBlogs];
-    }
+    const parsed = saved ? JSON.parse(saved) : [...initialBlogs];
     // Sort: pinned first, then by date descending
-    parsed.sort((a, b) => {
+    return parsed.sort((a, b) => {
       if (a.pinned && !b.pinned) return -1;
       if (!a.pinned && b.pinned) return 1;
       return parseInt(b.id) - parseInt(a.id);
     });
-    setPosts(parsed);
-  }, []);
+  });
 
   return (
     <section id="blog" className="relative py-32 px-6">
@@ -51,7 +43,7 @@ const Blog = () => {
                     </h3>
                     <p className="text-text-secondary text-sm flex-1 line-clamp-3">
                       {(() => {
-                        if (post.content) return post.content.replace(/[#*`_\[\]]/g, '').slice(0, 150);
+                        if (post.content) return post.content.replace(/[#*`_[\]]/g, '').slice(0, 150);
                         const textBlock = post.blocks?.find(b => b.type === 'text');
                         return textBlock ? textBlock.content.replace(/<[^>]+>/g, '').slice(0, 150) : '';
                       })()}...
